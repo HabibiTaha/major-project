@@ -6,6 +6,8 @@
 #include "Item.hpp"
 #include "NPC.hpp"
 
+class Player;
+// The Room class represents a location in the game world
 class Room {
 public:
     using Ptr = std::shared_ptr<Room>;
@@ -16,26 +18,25 @@ public:
     std::string getName() const;
     virtual std::string describe() const;
 
+    // Exits
     void addExit(const std::string &direction, const Ptr &room);
     std::vector<std::string> getExitDirections() const;
     Ptr getExit(const std::string &direction) const;
 
+    // Items
     void addItem(std::shared_ptr<Item> item);
     std::vector<std::shared_ptr<Item>> getItems() const;
-
-    // remove by item name; returns true if removed
     bool removeItem(const std::string &itemName);
-
-    // take (remove and return) an item by name; returns nullptr if not found
     std::shared_ptr<Item> takeItem(const std::string &itemName);
 
+    // NPCs
     void addNPC(std::shared_ptr<NPC> npc);
     std::vector<std::shared_ptr<NPC>> getNPCs() const;
 
-    // Hook for room-specific behavior when player enters.
-    virtual void onEnter();
+    // INTERACTION: This allows specific rooms to affect the player
+    virtual void onEnter(Player& player);
 
-    // lighting
+    // Lighting
     void setLit(bool on);
     bool isLit() const;
 
@@ -46,5 +47,5 @@ protected:
     std::unordered_map<std::string, Ptr> exits_;
     std::vector<std::shared_ptr<Item>> items_;
     std::vector<std::shared_ptr<NPC>> npcs_;
-    bool lit_ = true; // default rooms are lit unless otherwise
+    bool lit_ = true;
 };

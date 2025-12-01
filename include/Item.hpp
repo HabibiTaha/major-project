@@ -1,10 +1,10 @@
 #pragma once
 #include <string>
-#include <memory>
-
+#include <utility>
+// The Item class represents an item that can be found in rooms or carried by the player
 class Item {
 public:
-    Item(std::string name, std::string desc): name_(std::move(name)), desc_(std::move(desc)) {}
+    Item(std::string name, std::string desc) : name_(std::move(name)), desc_(std::move(desc)) {}
     virtual ~Item() = default;
 
     std::string getName() const { return name_; }

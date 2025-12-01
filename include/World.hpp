@@ -2,8 +2,9 @@
 #include <string>
 #include <unordered_map>
 #include <memory>
+#include <vector>
 #include "Room.hpp"
-
+// The World class manages all rooms and their connections
 class World {
 public:
     void addRoom(const Room::Ptr &room);
