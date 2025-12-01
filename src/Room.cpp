@@ -1,12 +1,15 @@
 #include "Room.hpp"
+#include "Player.hpp" 
 #include <sstream>
 #include <algorithm>
-
+#include <iostream>
+// Room constructor
 Room::Room(std::string id, std::string name, std::string description)
-: id_(std::move(id)), name_(std::move(name)), description_(std::move(description)), lit_(true) {}
+: id_(std::move(id)), name_(std::move(name)), description_(std::move(description)) {}
 
 std::string Room::getId() const { return id_; }
 std::string Room::getName() const { return name_; }
+// Basic description of the room
 std::string Room::describe() const {
     std::ostringstream ss;
     ss << name_ << "\n" << description_ << "\n";
@@ -25,15 +28,17 @@ std::string Room::describe() const {
     ss << "\n";
     return ss.str();
 }
-
+// Exit management
 void Room::addExit(const std::string &direction, const Ptr &room) {
     exits_[direction] = room;
 }
+
 std::vector<std::string> Room::getExitDirections() const {
     std::vector<std::string> out;
     for(auto &p : exits_) out.push_back(p.first);
     return out;
 }
+
 Room::Ptr Room::getExit(const std::string &direction) const {
     auto it = exits_.find(direction);
     if(it==exits_.end()) return nullptr;
@@ -42,7 +47,7 @@ Room::Ptr Room::getExit(const std::string &direction) const {
 
 void Room::addItem(std::shared_ptr<Item> item) { items_.push_back(item); }
 std::vector<std::shared_ptr<Item>> Room::getItems() const { return items_; }
-
+// Remove item by name
 bool Room::removeItem(const std::string &itemName) {
     auto it = std::find_if(items_.begin(), items_.end(),
         [&](const std::shared_ptr<Item>& itmp){ return itmp->getName() == itemName; });
@@ -50,7 +55,7 @@ bool Room::removeItem(const std::string &itemName) {
     items_.erase(it);
     return true;
 }
-
+// Remove and return item from room
 std::shared_ptr<Item> Room::takeItem(const std::string &itemName) {
     auto it = std::find_if(items_.begin(), items_.end(),
         [&](const std::shared_ptr<Item>& itmp){ return itmp->getName() == itemName; });
@@ -59,13 +64,13 @@ std::shared_ptr<Item> Room::takeItem(const std::string &itemName) {
     items_.erase(it);
     return out;
 }
-
+// NPC management
 void Room::addNPC(std::shared_ptr<NPC> npc) { npcs_.push_back(npc); }
 std::vector<std::shared_ptr<NPC>> Room::getNPCs() const { return npcs_; }
 
-void Room::onEnter() {
-    // Default: nothing.
+void Room::onEnter(Player& player) {
+    // Base room does nothing to player
 }
-
+// Lighting control
 void Room::setLit(bool on) { lit_ = on; }
 bool Room::isLit() const { return lit_; }
