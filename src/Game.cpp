@@ -37,3 +37,29 @@ void Game::createWorld() {
     auto r9 = std::make_shared<TreasureRoom>("small_safe", "Small Safe", "A locked safe.", "silver_key");
     auto r10 = std::make_shared<Room>("garden", "Garden", "Overgrown plants.");
     auto r11 = std::make_shared<DungeonRoom>("spike_chamber", "Spike Chamber", "Clicking sounds...", 10);
+    auto r12 = std::make_shared<Room>("entrance_hall", "Entrance Hall", "The dungeon exit gate is here. It requires the MASTER KEY.");
+    auto r13 = std::make_shared<PuzzleRoom>("sphinx_room", "Sphinx Room", "A sphinx blocks the way.", "What gets wetter the more it dries?", "towel");
+    auto r14 = std::make_shared<PuzzleRoom>("alchemist_lab", "Alchemist Lab", "Bubbling potions everywhere.", "I can be cracked, made, told, and played. What am I?", "joke");
+    auto r15 = std::make_shared<PuzzleRoom>("observatory", "Observatory", "A giant telescope points to the stars.", "What is the star in our solar system called?", "sun");
+
+    // Add rooms
+    world_.addRoom(r1); world_.addRoom(r2); world_.addRoom(r3); world_.addRoom(r4);
+    world_.addRoom(r5); world_.addRoom(r6); world_.addRoom(r7); world_.addRoom(r8);
+    world_.addRoom(r9); world_.addRoom(r10); world_.addRoom(r11); world_.addRoom(r12);
+    world_.addRoom(r13); world_.addRoom(r14); world_.addRoom(r15);
+
+    // 2. Connect Rooms
+    world_.connectRooms("entrance_hall", "north", "hallway_1");
+    world_.connectRooms("hallway_1", "south", "entrance_hall");
+
+    world_.connectRooms("entrance_hall", "south", "puzzle_entrance");
+    world_.connectRooms("puzzle_entrance", "north", "entrance_hall");
+
+    world_.connectRooms("entrance_hall", "east", "spike_chamber");
+    world_.connectRooms("spike_chamber", "west", "entrance_hall");
+
+    world_.connectRooms("hallway_1", "east", "hallway_2");
+    world_.connectRooms("hallway_2", "west", "hallway_1");
+
+    world_.connectRooms("hallway_1", "west", "library");
+    world_.connectRooms("library", "east", "hallway_1");
