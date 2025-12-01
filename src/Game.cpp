@@ -198,3 +198,59 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
             std::cout << "You can't go that way.\n";
         }
     }
+    else if(cmd == "take") {
+        auto item = currentRoom->takeItem(arg);
+        if(item) {
+            player_->addItem(item);
+            std::cout << "Taken.\n";
+        } else std::cout << "Not here.\n";
+    }
+    else if(cmd == "talk") {
+        auto npcs = currentRoom->getNPCs();
+        bool found = false;
+        for(auto& npc : npcs) {
+            if(arg.empty() || npc->getName() == arg || arg == "npc" || arg == "guide") {
+                std::cout << npc->getName() << " says:\n\"" << npc->talk() << "\"\n";
+                if(npc->hasRiddle() && !npc->isSolved()) {
+                    std::cout << "(Hint: Type 'answer <word>' to solve the riddle!)\n";
+                }
+                found = true;
+                break;
+            }
+        }
+        if(!found) std::cout << "There is no one here by that name to talk to.\n";
+    }
+    else if(cmd == "answer") {
+        bool handled = false;
+
+        // 1. Check Room Puzzle
+        auto pRoom = std::dynamic_pointer_cast<PuzzleRoom>(currentRoom);
+        if(pRoom) {
+            if(pRoom->isSolved()) {
+                std::cout << "You already solved this room's puzzle.\n";
+                handled = true;
+            } else {
+                bool correct = pRoom->tryAnswer(arg);
+                if(correct) {
+                    std::cout << "Correct! The room's magic fades.\n";
+                    puzzlesSolved_++;
+                    std::cout << "Puzzles solved: " << puzzlesSolved_ << "/5\n";
+                    if(puzzlesSolved_ == 5) {
+                        std::cout << "\n*** CLANK! ***\n";
+                        std::cout << "A heavy, glowing MASTER_KEY falls from the ceiling!\n";
+                        std::cout << "Go to the ENTRANCE HALL and use it to escape!\n";
+                        player_->addItem(std::make_shared<Item>("master_key", "The key to the exit gate."));
+                    }
+                } else { // kills if player answers sphinx wrong
+                    std::cout << "Wrong answer.\n";
+                    if(currentRoom->getId() == "sphinx_room") {
+                        std::cout << "The Sphinx roars: 'WRONG ANSWER! NOW YOU ARE DINNER!'\n";
+                        std::cout << "The Sphinx pounces and devours you instantly.\n";
+                        player_->takeDamage(9999); 
+                    } else {
+                        std::cout << "Try again.\n";
+                    }
+                }
+                handled = true;
+            }
+        }
