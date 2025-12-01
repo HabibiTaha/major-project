@@ -254,3 +254,72 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
                 handled = true;
             }
         }
+
+        // 2. Check NPC Riddle
+        if(!handled) {
+            auto npcs = currentRoom->getNPCs();
+            for(auto& npc : npcs) {
+                if(npc->hasRiddle() && !npc->isSolved()) {
+                    if(npc->tryAnswer(arg)) {
+                        std::cout << "The " << npc->getName() << " smiles.\n";
+                        std::cout << "\"Correct! Here is a secret hint: " << npc->getRandomHint() << "\"\n";
+                        handled = true;
+                    } else {
+                        std::cout << npc->getName() << " says: \"That is incorrect.\"\n";
+                        handled = true;
+                    }
+                }
+            }
+        }
+
+        if(!handled) std::cout << "There is no riddle to answer here.\n";
+    }
+    else if(cmd == "use") {
+        if(!player_->hasItem(arg)) { std::cout << "You don't have that.\n"; return; }
+        
+        if(arg == "master_key" && currentRoom->getId() == "entrance_hall") {
+            std::cout << "You insert the Master Key into the heavy iron gate...\n";
+            std::cout << "CLICK. The gate opens to the outside world!\n";
+            escaped_ = true;
+            return;
+        }
+// Try to use item on adjacent TreasureRoom locks
+        bool used = false;
+        auto dirs = currentRoom->getExitDirections();
+        for(const auto& dir : dirs) {
+            auto neighbor = currentRoom->getExit(dir);
+            if(auto tr = std::dynamic_pointer_cast<TreasureRoom>(neighbor)) {
+                if(tr->isLocked() && tr->getRequiredKeyName() == arg) {
+                    tr->unlock(arg);
+                    std::cout << "You turn the " << arg << " in the door to the " << dir << ".\n";
+                    std::cout << "CLICK! The door is unlocked.\n";
+                    used = true;
+                    break;
+                }
+            }
+        }
+// Generic item use (e.g., torch to light room)
+        if(!used) {
+            if(arg == "torch") {
+                currentRoom->setLit(true);
+                std::cout << "You light the torch.\n";
+            } else {
+                std::cout << "You used " << arg << ", but nothing happened here.\n";
+            }
+        }
+    } 
+    else if(cmd == "cheats") {
+        std::cout << "--- SPOILER: PUZZLE ANSWERS ---\n";
+        std::cout << "1. Puzzle Entrance : piano\n";
+        std::cout << "2. Library         : book\n";
+        std::cout << "3. Alchemist Lab   : joke\n";
+        std::cout << "4. Sphinx Room     : towel\n";
+        std::cout << "5. Observatory     : sun\n";
+        std::cout << "6. Guide NPC       : cloud\n";
+        std::cout << "-------------------------------\n";
+    }
+    else {
+        std::cout << "Unknown command.\n";
+    }
+}
+
