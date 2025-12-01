@@ -20,8 +20,8 @@ Works on character mechanics, interactions, controls, collision systems, and cor
 Runs testing cycles, identifies bugs, verifies feature functionality, and ensures the project meets quality standards. Works closely with developers to ensure issues are resolved before final submission.
 #How to build
 
-- g++ -std=c++17 -I include src/project/*.cpp -o build/playGame.exe
-- ./build/playGame.exe
+- g++ -std=c++17 -I include src/*.cpp src/project/main.cpp -o game
+- ./game
 It is recommended to use linux or WSL. if on WSL cd to the project and make  then ./game 
 
 **Group Members** - Abdurahman Hassan, Rameez Ahmed, Numan Numan, Taha Gillani, Prince Bansal
