@@ -22,6 +22,6 @@ Runs testing cycles, identifies bugs, verifies feature functionality, and ensure
 
 - g++ -std=c++17 -I include src/*.cpp src/project/main.cpp -o game
 - ./game
-It is recommended to use linux or WSL. if on WSL cd to the project and make  then ./game 
+- It is recommended to use linux or WSL. if on WSL cd to the project and make  then ./game 
 
 **Group Members** - Abdurahman Hassan, Rameez Ahmed, Numan Numan, Taha Gillani, Prince Bansal
