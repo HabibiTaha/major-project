@@ -152,3 +152,49 @@ void Game::run() {
     else if(!player_->isAlive()) std::cout << "\n*** GAME OVER: YOU DIED ***\n";
     else if(checkLose()) std::cout << "\n*** GAME OVER: TIME RAN OUT ***\n";
 }
+// Check win/lose conditions
+bool Game::checkWin() const { return escaped_; }
+bool Game::checkLose() const { return turns_ >= MAX_TURNS; }
+// Print available commands
+void Game::printHelp() const {
+    std::cout << "COMMANDS:\n";
+    std::cout << "  go <dir>        : Move (north, south, east, west)\n";
+    std::cout << "  look            : Describe the current room\n";
+    std::cout << "  take <item>     : Pick up an item\n";
+    std::cout << "  use <item>      : Use an item (unlock doors, escape)\n";
+    std::cout << "  inventory       : List your items\n";
+    std::cout << "  talk <npc>      : Speak to a character (e.g. 'talk guide')\n";
+    std::cout << "  answer <word>   : Solve a puzzle (e.g. 'answer piano')\n";
+    std::cout << "  cheats          : Show all puzzle answers (SPOILERS!)\n";
+    std::cout << "  quit            : Exit\n";
+}
+// Process player commands
+void Game::processCommand(const std::string& cmd, const std::string& arg) {
+    auto currentRoom = player_->getCurrentRoom();
+// Cheat command to show all puzzle answers
+    if(cmd == "help") printHelp();
+    else if(cmd == "look") std::cout << currentRoom->describe() << "\n";
+    else if(cmd == "inventory") {
+        auto inv = player_->getInventory();
+        if(inv.empty()) std::cout << "You carry nothing.\n";
+        else for(auto &i : inv) std::cout << "- " << i->getName() << ": " << i->getDescription() << "\n";
+    } 
+    else if(cmd == "go") {
+        if(arg.empty()) { std::cout << "Go where?\n"; return; }
+        auto next = currentRoom->getExit(arg);
+        if(next) {
+            if (auto tr = std::dynamic_pointer_cast<TreasureRoom>(next)) {
+                if(tr->isLocked()) {
+                    std::cout << "The door is locked! It has a keyhole for: " << tr->getRequiredKeyName() << "\n";
+                    std::cout << "(Hint: Stand here and type 'use " << tr->getRequiredKeyName() << "')\n";
+                    return; 
+                }
+            }
+            player_->setCurrentRoom(next);
+            std::cout << "You move " << arg << "...\n";
+            std::cout << next->describe() << "\n";
+            next->onEnter(*player_); 
+        } else {
+            std::cout << "You can't go that way.\n";
+        }
+    }
