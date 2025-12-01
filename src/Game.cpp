@@ -63,3 +63,49 @@ void Game::createWorld() {
 
     world_.connectRooms("hallway_1", "west", "library");
     world_.connectRooms("library", "east", "hallway_1");
+
+    world_.connectRooms("hallway_2", "north", "dark_dungeon");
+    world_.connectRooms("dark_dungeon", "south", "hallway_2");
+
+    world_.connectRooms("dark_dungeon", "east", "treasure_vault");
+    world_.connectRooms("treasure_vault", "west", "dark_dungeon");
+
+    world_.connectRooms("dark_dungeon", "west", "pit_room");
+    world_.connectRooms("pit_room", "east", "dark_dungeon");
+
+    world_.connectRooms("pit_room", "west", "armory");
+    world_.connectRooms("armory", "east", "pit_room");
+
+    world_.connectRooms("armory", "north", "small_safe");
+    world_.connectRooms("small_safe", "south", "armory");
+
+    world_.connectRooms("library", "north", "garden");
+    world_.connectRooms("garden", "south", "library");
+
+    world_.connectRooms("library", "west", "alchemist_lab");
+    world_.connectRooms("alchemist_lab", "east", "library");
+
+    world_.connectRooms("garden", "north", "sphinx_room");
+    world_.connectRooms("sphinx_room", "south", "garden");
+
+    world_.connectRooms("garden", "east", "observatory");
+    world_.connectRooms("observatory", "west", "garden");
+
+    // 3. Items & NPCs
+    r12->addItem(std::make_shared<Item>("torch", "A wooden torch."));
+    r4->addItem(std::make_shared<Item>("silver_key", "A small silver key."));
+    r5->addItem(std::make_shared<Item>("gold_key", "A heavy gold key."));
+    r8->addItem(std::make_shared<Item>("sword", "A rusty sword."));
+    
+    // Existing Goblin
+    r2->addNPC(std::make_shared<NPC>("Goblin", "I guard the gold!"));
+
+    // Guide NPC
+    r12->addNPC(std::make_shared<NPC>("Guide", 
+        "Welcome, traveler. I can help you, but first you must prove your wit.",
+        "I fly without wings. I cry without eyes. What am I?", 
+        "cloud"
+    ));
+    
+    r2->setLit(false); 
+}
