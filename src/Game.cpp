@@ -109,3 +109,46 @@ void Game::createWorld() {
     
     r2->setLit(false); 
 }
+// Main game loop
+void Game::run() {
+    std::cout << R"(
+  _________________________________________________________
+ /                                                         \
+|   THE PAKIMALI DUNGEON ADVENTURE                          |
+|                                                           |
+|   > Solve 5 Puzzles to find the MASTER KEY                |
+|   > Escape through the ENTRANCE HALL Gate                 |
+|   > Talk to the GUIDE for a free hint!                    |
+|   > Use items to unlock TREASURE ROOMS                    |
+|   > Beware of the 70 turn limit! run out and you're done  |
+ \_________________________________________________________/
+)" << "\n";
+    // Show help at start
+    printHelp();
+    std::cout << "=================================================================\n\n";
+    std::cout << player_->getCurrentRoom()->describe() << "\n";
+    // Trigger onEnter for starting room
+    std::string line;
+    while(player_->isAlive() && !checkWin() && !checkLose()) {
+        std::cout << "\n(" << turns_ << "/" << MAX_TURNS << ") > ";
+        if (!std::getline(std::cin, line)) break;
+        
+        std::string cmd, arg;
+        auto pos = line.find(' ');
+        if (pos == std::string::npos) cmd = line;
+        else {
+            cmd = line.substr(0, pos);
+            arg = line.substr(pos+1);
+            arg.erase(0, arg.find_first_not_of(" \t"));
+            arg.erase(arg.find_last_not_of(" \t") + 1);
+        }
+
+        if(cmd == "quit" || cmd == "q") break;
+        processCommand(cmd, arg);
+        turns_++;
+    }
+
+    if(checkWin()) std::cout << "\n*** CONGRATULATIONS! YOU UNLOCKED THE GATE AND ESCAPED! ***\n";
+    else if(!player_->isAlive()) std::cout << "\n*** GAME OVER: YOU DIED ***\n";
+    else if(checkLose()) std::cout << "\n*** GAME OVER: TIME RAN OUT ***\n";
+}
