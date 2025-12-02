@@ -56,8 +56,7 @@ void Game::createWorld() {
       "The dungeon exit gate is here. It requires the MASTER KEY.");
   auto r13 = std::make_shared<PuzzleRoom>(
       "sphinx_room", "Sphinx Room", "A sphinx blocks the way.",
-      "what gets wetter the more it dries?", 
-      "towel");
+      "what gets wetter the more it dries?", "towel");
   auto r14 = std::make_shared<PuzzleRoom>(
       "alchemist_lab", "Alchemist Lab", "Bubbling potions everywhere.",
       "I can be cracked, made, told, and played. What am I?", "joke");
