@@ -1,17 +1,29 @@
 #include "PuzzleRoom.hpp"
-#include <sstream>
+// cppcheck-suppress missingIncludeSystem
 #include <iostream>
-
-PuzzleRoom::PuzzleRoom(std::string id, std::string name, std::string description, std::string puzzleHint)
-: Room(std::move(id), std::move(name), std::move(description)), hint_(std::move(puzzleHint)), solved_(false) {}
+// cppcheck-suppress missingIncludeSystem
+#include <utility>
+// PuzzleRoom constructor
+PuzzleRoom::PuzzleRoom(std::string id, std::string name, std::string desc,
+                       std::string hint, std::string answer)
+    : Room(std::move(id), std::move(name), std::move(desc)),
+      hint_(std::move(hint)), answer_(std::move(answer)) {}
 
 std::string PuzzleRoom::getHint() const { return hint_; }
 bool PuzzleRoom::isSolved() const { return solved_; }
-void PuzzleRoom::solve() { solved_ = true; }
-
-void PuzzleRoom::onEnter() {
-    if(!solved_) {
-        // Default behaviour: mention the puzzle.
-        std::cout << "You sense a puzzle here. Hint: " << hint_ << std::endl;
-    }
+// Try to answer the puzzle
+bool PuzzleRoom::tryAnswer(const std::string& ans) {
+  if (solved_) return true;
+  if (ans == answer_) {
+    solved_ = true;
+    return true;
+  }
+  return false;
+}
+// When a player enters the puzzle room
+void PuzzleRoom::onEnter(Player* player) {
+  if (!solved_) {
+    std::cout << ">>> PUZZLE: " << hint_ << " <<<\n";
+    std::cout << "(Type 'answer <your guess>' to solve)\n";
+  }
 }

@@ -1,15 +1,19 @@
 #pragma once
-#include "Room.hpp"
 #include <string>
+#include "Room.hpp"
 
 class PuzzleRoom : public Room {
-public:
-    PuzzleRoom(std::string id, std::string name, std::string description, std::string puzzleHint);
-    std::string getHint() const;
-    bool isSolved() const;
-    void solve();
-    virtual void onEnter() override;
-private:
-    std::string hint_;
-    bool solved_ = false;
+ public:
+  PuzzleRoom(std::string id, std::string name, std::string desc,
+             std::string hint, std::string answer);
+// Get the puzzle hint
+  std::string getHint() const;
+  bool isSolved() const;
+  bool tryAnswer(const std::string& answer);
+  void onEnter(Player* player) override;
+
+ private:
+  std::string hint_;
+  std::string answer_;
+  bool solved_ = false;
 };
