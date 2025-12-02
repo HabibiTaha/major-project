@@ -1,5 +1,7 @@
 #include "DungeonRoom.hpp"
+// cppcheck-suppress missingIncludeSystem
 #include <iostream>
+// cppcheck-suppress missingIncludeSystem
 #include <utility>
 #include "Player.hpp"
 // DungeonRoom constructor

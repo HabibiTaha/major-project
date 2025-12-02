@@ -1,8 +1,13 @@
 #include "Game.hpp"
+// cppcheck-suppress missingIncludeSystem
 #include <algorithm>
+// cppcheck-suppress missingIncludeSystem
 #include <ctime>
+// cppcheck-suppress missingIncludeSystem
 #include <iostream>
+// cppcheck-suppress missingIncludeSystem
 #include <sstream>
+// cppcheck-suppress missingIncludeSystem
 #include <utility>
 #include "DungeonRoom.hpp"
 #include "PuzzleRoom.hpp"

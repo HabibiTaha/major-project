@@ -1,6 +1,9 @@
 #include "Room.hpp"
+// cppcheck-suppress missingIncludeSystem
 #include <sstream>
+// cppcheck-suppress missingIncludeSystem
 #include <algorithm>
+// cppcheck-suppress missingIncludeSystem
 #include <utility>
 #include "Player.hpp"
 // Room constructor

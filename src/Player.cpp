@@ -1,5 +1,7 @@
 #include "Player.hpp"
+// cppcheck-suppress missingIncludeSystem
 #include <algorithm>
+// cppcheck-suppress missingIncludeSystem
 #include <utility>
 // Player constructor
 Player::Player(std::string name, int health)

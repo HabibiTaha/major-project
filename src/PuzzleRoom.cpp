@@ -1,5 +1,7 @@
 #include "PuzzleRoom.hpp"
+// cppcheck-suppress missingIncludeSystem
 #include <iostream>
+// cppcheck-suppress missingIncludeSystem
 #include <utility>
 // PuzzleRoom constructor
 PuzzleRoom::PuzzleRoom(std::string id, std::string name, std::string desc,

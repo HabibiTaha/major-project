@@ -1,5 +1,7 @@
 #include "TreasureRoom.hpp"
+// cppcheck-suppress missingIncludeSystem
 #include <sstream>
+// cppcheck-suppress missingIncludeSystem
 #include <utility>
 // TreasureRoom constructor
 TreasureRoom::TreasureRoom(std::string id, std::string name, std::string desc,
