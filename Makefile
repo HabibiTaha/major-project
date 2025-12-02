@@ -132,7 +132,7 @@ coverage: clean-exec clean-cov
 # To perform the static check 
 static: ${SRC_DIR}
 	${STATIC_ANALYSIS} --verbose --enable=all ${SRC_DIR} \
-	${SRC_INCLUDE} --suppress=missingInclude --suppress=missingIncludeSystem --error-exitcode=1
+	${SRC_INCLUDE} --suppress=missingInclude --suppress=missingIncludeSystem --suppress=unmatchedSuppression --error-exitcode=1
 
 # To perform the style check
 style: ${SRC_DIR} ${GTEST_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
