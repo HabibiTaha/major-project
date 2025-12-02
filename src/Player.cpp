@@ -1,5 +1,6 @@
 #include "Player.hpp"
-// Player constructor
+#include <algorithm> // for std::find_if, std::any_of
+
 Player::Player(std::string name, int health) 
     : name_(std::move(name)), health_(health) {}
 
@@ -14,14 +15,13 @@ int Player::getHealth() const { return health_; }
 void Player::addItem(std::shared_ptr<Item> item) {
     inventory_.push_back(item);
 }
-// Check if player has an item by name
+
+// using std::any_of to satisfy cppcheck
 bool Player::hasItem(const std::string& itemName) const {
-    for (const auto& item : inventory_) {
-        if (item->getName() == itemName) return true;
-    }
-    return false;
+    return std::any_of(inventory_.begin(), inventory_.end(),
+        [&](const std::shared_ptr<Item>& item) { return item->getName() == itemName; });
 }
-//  Remove item by name
+
 bool Player::removeItem(const std::string& itemName) {
     auto it = std::find_if(inventory_.begin(), inventory_.end(),
         [&](const std::shared_ptr<Item>& item) { return item->getName() == itemName; });
