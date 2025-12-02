@@ -1,28 +1,28 @@
 #pragma once
-#include "World.hpp"
-#include "Player.hpp"
 #include <memory>
 #include <string>
-// The Game class manages the overall game state and main loop
+#include "Player.hpp"
+#include "World.hpp"
+// Game class managing the overall game flow
 class Game {
-public:
-    Game();
-    void start(); 
-    void run();   
+ public:
+  Game();
+  void start();
+  void run();
+// Process player commands
+ private:
+  void createWorld();
+  void processCommand(const std::string& cmd, const std::string& arg);
 
-private:
-    void createWorld();
-    void processCommand(const std::string& cmd, const std::string& arg);
-    
-    bool checkWin() const;
-    bool checkLose() const;
-    void printHelp() const;
+  bool checkWin() const;
+  bool checkLose() const;
+  void printHelp() const;
 
-    World world_;
-    std::shared_ptr<Player> player_;
-    
-    int puzzlesSolved_ = 0;
-    int turns_ = 0;
-    const int MAX_TURNS = 70; // Limit number of turns
-    bool escaped_ = false;    // Has the player escaped?
+  World world_; 
+  std::shared_ptr<Player> player_;// The player
+
+  int puzzlesSolved_ = 0;// Number of puzzles solved
+  int turns_ = 0;
+  const int MAX_TURNS = 70;// Max turns before losing
+  bool escaped_ = false;// Whether the player has escaped the dungeon
 };
