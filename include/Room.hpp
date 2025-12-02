@@ -7,7 +7,7 @@
 #include "NPC.hpp"
 
 class Player;
-// Room class representing a location in the game
+// Room class representing a room in the game
 class Room {
  public:
   using Ptr = std::shared_ptr<Room>;
@@ -29,9 +29,9 @@ class Room {
 // NPC management
   void addNPC(std::shared_ptr<NPC> npc);
   std::vector<std::shared_ptr<NPC>> getNPCs() const;
-
-  virtual void onEnter(Player& player);
-// Light management
+  // Event when player enters the room
+  virtual void onEnter(Player* player);
+  // Light management
   void setLit(bool on);
   bool isLit() const;
 

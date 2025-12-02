@@ -7,13 +7,13 @@
 #include "DungeonRoom.hpp"
 #include "PuzzleRoom.hpp"
 #include "TreasureRoom.hpp"
-// Game constructor
-// g++ -std=c++17 -I include src/*.cpp src/project/main.cpp -o game
-// ./game
+
 Game::Game() {
   std::srand(std::time(nullptr));
   player_ = std::make_shared<Player>("Hero", 100);
 }
+// g++ -std=c++17 -I include src/*.cpp src/project/main.cpp -o game
+// ./game
 // Start the game by creating the world and placing the player
 void Game::start() {
   createWorld();
@@ -24,7 +24,7 @@ void Game::start() {
     std::cerr << "Error: Start room not found!\n";
   }
 }
-// Create the game world with rooms, items, and NPCs
+
 void Game::createWorld() {
   // 1. Create Rooms
   auto r1 = std::make_shared<PuzzleRoom>(
@@ -56,14 +56,14 @@ void Game::createWorld() {
       "The dungeon exit gate is here. It requires the MASTER KEY.");
   auto r13 = std::make_shared<PuzzleRoom>(
       "sphinx_room", "Sphinx Room", "A sphinx blocks the way.",
-      "what gets wetter the more it dries?",
+      "what gets wetter the more it dries?", 
       "towel");
   auto r14 = std::make_shared<PuzzleRoom>(
       "alchemist_lab", "Alchemist Lab", "Bubbling potions everywhere.",
       "I can be cracked, made, told, and played. What am I?", "joke");
   auto r15 = std::make_shared<PuzzleRoom>(
       "observatory", "Observatory", "A giant telescope points to the stars.",
-      "what is the name of the star in our solar system?",
+      "what is the center star of our solar system?",
       "sun");
 // Add rooms to world
   world_.addRoom(r1); world_.addRoom(r2); world_.addRoom(r3);
@@ -105,12 +105,12 @@ void Game::createWorld() {
   world_.connectRooms("sphinx_room", "south", "garden");
   world_.connectRooms("garden", "east", "observatory");
   world_.connectRooms("observatory", "west", "garden");
-// Add Items
+// Items
   r12->addItem(std::make_shared<Item>("torch", "A wooden torch."));
   r4->addItem(std::make_shared<Item>("silver_key", "A small silver key."));
   r5->addItem(std::make_shared<Item>("gold_key", "A heavy gold key."));
   r8->addItem(std::make_shared<Item>("sword", "A rusty sword."));
-// Add NPCs
+// NPCs
   r2->addNPC(std::make_shared<NPC>("Goblin", "I guard the gold!"));
   r12->addNPC(std::make_shared<NPC>(
       "Guide",
@@ -137,7 +137,7 @@ void Game::run() {
   printHelp();
   std::cout << "=========================================================\n\n";
   std::cout << player_->getCurrentRoom()->describe() << "\n";
-// Main game loop
+
   std::string line;
   while (player_->isAlive() && !checkWin() && !checkLose()) {
     std::cout << "\n(" << turns_ << "/" << MAX_TURNS << ") > ";
@@ -158,7 +158,7 @@ void Game::run() {
     processCommand(cmd, arg);
     turns_++;
   }
-
+// Game over messages
   if (checkWin()) {
     std::cout << "\n*** CONGRATULATIONS! YOU UNLOCKED THE GATE! ***\n";
   } else if (!player_->isAlive()) {
@@ -170,7 +170,7 @@ void Game::run() {
 
 bool Game::checkWin() const { return escaped_; }
 bool Game::checkLose() const { return turns_ >= MAX_TURNS; }
-
+// Print help information
 void Game::printHelp() const {
   std::cout << "COMMANDS:\n";
   std::cout << "  go <dir>        : Move (north, south, east, west)\n";
@@ -183,10 +183,10 @@ void Game::printHelp() const {
   std::cout << "  cheats          : Show all puzzle answers (SPOILERS!)\n";
   std::cout << "  quit            : Exit\n";
 }
-// Process player commands
+// Process a player command
 void Game::processCommand(const std::string& cmd, const std::string& arg) {
   auto currentRoom = player_->getCurrentRoom();
-// Handle 'cheats' command to reveal all puzzle answers
+
   if (cmd == "help") {
     printHelp();
   } else if (cmd == "look") {
@@ -200,12 +200,12 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
         std::cout << "- " << i->getName() << ": "
                   << i->getDescription() << "\n";
       }
-    }// inventory empty
+    }// Show inventory
   } else if (cmd == "go") {
     if (arg.empty()) {
       std::cout << "Go where?\n";
       return;
-    } // no direction
+    }
     auto next = currentRoom->getExit(arg);
     if (next) {
       if (auto tr = std::dynamic_pointer_cast<TreasureRoom>(next)) {
@@ -216,14 +216,14 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
                     << tr->getRequiredKeyName() << "')\n";
           return;
         }
-      } // is TreasureRoom
+      }
       player_->setCurrentRoom(next);
       std::cout << "You move " << arg << "...\n";
       std::cout << next->describe() << "\n";
-      next->onEnter(*player_);
+      next->onEnter(player_.get());
     } else {
       std::cout << "You can't go that way.\n";
-    } // has exit
+    }
   } else if (cmd == "take") {
     auto item = currentRoom->takeItem(arg);
     if (item) {
@@ -231,7 +231,7 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
       std::cout << "Taken.\n";
     } else {
       std::cout << "Not here.\n";
-    } // item found
+    }
   } else if (cmd == "talk") {
     auto npcs = currentRoom->getNPCs();
     bool found = false;
@@ -245,7 +245,7 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
         found = true;
         break;
       }
-    } // for npcs
+    }
     if (!found) std::cout << "There is no one here by that name.\n";
   } else if (cmd == "answer") {
     bool handled = false;
@@ -254,7 +254,7 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
       if (pRoom->isSolved()) {
         std::cout << "You already solved this room's puzzle.\n";
         handled = true;
-      } else {
+      } else {// Try to answer the puzzle
         bool correct = pRoom->tryAnswer(arg);
         if (correct) {
           std::cout << "Correct! The room's magic fades.\n";
@@ -267,19 +267,19 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
             player_->addItem(std::make_shared<Item>(
                 "master_key", "The key to the exit gate."));
           }
-        } else {
+        } else { // Incorrect answer
           std::cout << "Wrong answer.\n";
           if (currentRoom->getId() == "sphinx_room") {
             std::cout << "The Sphinx roars: 'WRONG! NOW YOU ARE DINNER!'\n"
                       << "The Sphinx pounces and devours you instantly.\n";
-            player_->takeDamage(9999);
+            player_->takeDamage(9999);// Instant death
           } else {
             std::cout << "Try again.\n";
           }
         }
         handled = true;
       }
-    } 
+    }// Check NPC riddles if not handled
     if (!handled) {
       auto npcs = currentRoom->getNPCs();
       for (auto& npc : npcs) {
@@ -295,41 +295,41 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
           }
         }
       }
-    } 
+    }
     if (!handled) std::cout << "There is no riddle to answer here.\n";
   } else if (cmd == "use") {
     if (!player_->hasItem(arg)) {
       std::cout << "You don't have that.\n";
       return;
-    } // has the item
+    }// Special case: using MASTER KEY in entrance hall
     if (arg == "master_key" && currentRoom->getId() == "entrance_hall") {
       std::cout << "You insert the Master Key into the heavy iron gate...\n"
                 << "CLICK. The gate opens to the outside world!\n";
       escaped_ = true;
       return;
-    }
-    bool used = false; // Track if item was used
-    auto dirs = currentRoom->getExitDirections();
+    }// Try to unlock adjacent treasure rooms
+    bool used = false;
+    auto dirs = currentRoom->getExitDirections();// Check all exits
     for (const auto& dir : dirs) {
       auto neighbor = currentRoom->getExit(dir);
       if (auto tr = std::dynamic_pointer_cast<TreasureRoom>(neighbor)) {
         if (tr->isLocked() && tr->getRequiredKeyName() == arg) {
           tr->unlock(arg);
           std::cout << "You turn the " << arg << " in the " << dir << " door.\n"
-                    << "CLICK! The door is unlocked.\n";
+                    << "CLICK! The door is unlocked.\n"; // Success
           used = true;
           break;
         }
       }
-    } // for exits
+    }// Check for other uses
     if (!used) {
       if (arg == "torch") {
         currentRoom->setLit(true);
         std::cout << "You light the torch.\n";
       } else {
         std::cout << "You used " << arg << ", but nothing happened.\n";
-      } 
-    } 
+      }
+    }
   } else if (cmd == "cheats") { // SPOILER command
     std::cout << "--- SPOILER: PUZZLE ANSWERS ---\n"
               << "1. Puzzle Entrance : piano\n"
@@ -339,7 +339,7 @@ void Game::processCommand(const std::string& cmd, const std::string& arg) {
               << "5. Observatory     : sun\n"
               << "6. Guide NPC       : cloud\n"
               << "-------------------------------\n";
-  } else { 
+  } else {
     std::cout << "Unknown command.\n";
   }
 }
