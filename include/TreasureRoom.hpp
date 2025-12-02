@@ -1,21 +1,20 @@
 #pragma once
-#include "Room.hpp"
 #include <string>
-// A TreasureRoom may be locked and require a specific key item to enter
+#include "Room.hpp"
+// TreasureRoom class representing a room that may be locked and requires a key to enter
 class TreasureRoom : public Room {
-public:
-    TreasureRoom(std::string id, std::string name, std::string description, std::string requiredKeyId = "");
-    
-    virtual std::string describe() const override;
-    
-    bool requiresKey() const;
-    std::string getRequiredKeyName() const;
-    bool isLocked() const;
+ public:
+  TreasureRoom(std::string id, std::string name, std::string desc,
+               std::string keyId = "");
 
-    // Returns true if unlocking was successful
-    bool unlock(const std::string &itemName);
-
-private:
-    std::string requiredKeyId_;
-    bool locked_;
+  virtual std::string describe() const override;
+// Key management
+  bool requiresKey() const;
+  std::string getRequiredKeyName() const;
+  bool isLocked() const;
+  bool unlock(const std::string &itemName);
+//
+ private:
+  std::string requiredKeyId_;
+  bool locked_;
 };
