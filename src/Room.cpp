@@ -25,7 +25,7 @@ std::string Room::describe() const {
     ss << "\n";
   }
   ss << "Exits: ";
-  for (auto &e : exits_) ss << e.first << " ";
+  for (const auto &e : exits_) ss << e.first << " ";
   ss << "\n";
   return ss.str();
 }
