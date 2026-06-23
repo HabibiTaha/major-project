@@ -12,6 +12,8 @@
 *.exe
 test_project
 project
+game
+test_game
 
 # Temporary files
 *~

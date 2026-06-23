@@ -1,27 +1,50 @@
-## Large Group Project PakiMali Adventure Game
+# PakiMali Adventure Game
+Hey there!
+Welcome to the PakiMali Adventure Game! This is a large C++ group project developed as part of our academic coursework. It is a modular, CLI-based adventure game featuring custom environment states, interactive NPCs, gameplay directors, and full build automation.
 
-## This is our group and our commits
+## Team & Contributions
+* **Abdurahman Hassan** (`TeamLead/docs`): Project initialization, repository setup, branch strategy, and release management.
+* **Rameez Ahmed** (`Designlead/docs`): Visual and structural architecture design, UML diagrams.
+* **Numan Numan** (`ClassStructure/EnvironmentDev`): Map design, world terrain, objects, background states, and transitions.
+* **Taha Gillani** (`NPCItems/gameplayDirector`): NPC mechanics, items, controls, collision handling, and core gameplay loops.
+* **Prince Bansal** (`TestingLead`): Automated testing, bug reporting, and quality assurance.
 
-# Team and Contributions
+## Tech Stack
+* C++ (Standard: C++17)
+* Google Test (for unit testing)
+* Doxygen (for documentation generation)
+* Makefile (for automated builds and tests)
 
-- **Abdurahman** (`TeamLead/docs`):
-Responsible for creating repo, initializing the project structure, setting up branches, permissions, and ensuring the team has a clean and organized development environment. 
+## Instructions
 
-- **Rameez** (`Designlead/docs`):
-Creates diagrams and overall visual + structural design ensuring that the developers know what they are building before implementation begins.
+### 1. Compile and Run the Game
+You can compile and run the game using the provided Makefile (works best in Linux or WSL):
+```bash
+make play_game
+./game
+```
 
-- **Numan** (`ClassStructure/EnvironmentDev`):
-Implements the game world/environment setup such as maps, terrain, object placement, backgrounds, and scene transitions. Provides the foundational environment assets required for gameplay logic.
+Alternatively, you can compile manually:
+```bash
+g++ -std=c++17 -Wall -Wextra -I include -o game src/*.cpp src/project/main.cpp
+./game
+```
 
-- **Taha** (`NPCItems/gameplayDirector`):
-Works on character mechanics, interactions, controls, collision systems, and core gameplay logic. Integrates these systems into the environment created by Environment Developer.
+### 2. Run Tests
+To compile and execute the Google Test suite:
+```bash
+make test_game
+./test_game
+```
 
-- **Prince** (`TestingLead`):
-Runs testing cycles, identifies bugs, verifies feature functionality, and ensures the project meets quality standards. Works closely with developers to ensure issues are resolved before final submission.
-#How to build
+### 3. Generate Code Documentation
+To generate code documentation using Doxygen:
+```bash
+make docs
+```
 
-- g++ -std=c++17 -I include src/*.cpp src/project/main.cpp -o game
-- ./game
-- It is recommended to use linux or WSL. if on WSL cd to the project and make  then ./game 
-
-**Group Members** - Abdurahman Hassan, Rameez Ahmed, Numan Numan, Taha Gillani, Prince Bansal
+### 4. Clean Build Artifacts
+To clean all temporary files, objects, and executables:
+```bash
+make clean
+```
